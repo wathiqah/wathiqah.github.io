@@ -84,6 +84,24 @@ footer{background:#3b1c1d;color:#cdb3b3;text-align:center;padding:26px 0;font-si
  nav .links{display:none}nav .btn{margin-inline-start:auto}
 }
 @media(max-width:560px){.grid,.plans,.terms,.steps{grid-template-columns:1fr}.hero{padding-top:48px}section{padding:52px 0}}
+
+.gate{position:fixed;inset:0;z-index:50;background:rgba(74,34,35,.55);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.gate.on{display:flex}
+.gbox{background:#fff;border-radius:18px;max-width:480px;width:100%;padding:28px 26px 22px;box-shadow:0 24px 60px rgba(74,34,35,.35);position:relative;margin:auto}
+.gbox h3{margin:0 0 4px;font-size:24px;color:var(--deep)}
+.gbox .gs{margin:0 0 16px;color:var(--ink2);font-size:15px;line-height:1.8}
+.gx{position:absolute;top:12px;inset-inline-end:14px;background:none;border:0;font-size:26px;color:var(--muted);cursor:pointer;line-height:1}
+.gbox label{display:block;font-size:14.5px;font-weight:600;color:var(--ink);margin:10px 0 4px}
+.gbox input[type=text],.gbox input[type=tel],.gbox input[type=number]{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--soft)}
+.gbox input:focus{outline:0;border-color:var(--red);background:#fff}
+.gbox .opts{display:flex;gap:10px}
+.gbox .opts label{flex:1;margin:0;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;background:var(--soft)}
+.gbox .opts input{accent-color:var(--red)}
+.gbox .opts label:has(input:checked){border-color:var(--red);background:var(--pink)}
+.gbox .btn{width:100%;justify-content:center;margin-top:18px}
+.gbox .priv{font-size:12.5px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.7}
+.gbox .gerr{color:#b3261e;font-size:14px;margin-top:8px;display:none}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 </style></head><body>
 <nav><div class="wrap"><a class="brand" href="#top"><img data-img="i1" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="وثيقة"></a>
 <div class="links"><a href="#what">ما هي وثيقة</a><a href="#features">المزايا</a><a href="#plans">الأسعار</a><a href="#start">كيف تبدأ</a><a href="#faq">أسئلة شائعة</a></div>
@@ -174,4 +192,54 @@ footer{background:#3b1c1d;color:#cdb3b3;text-align:center;padding:26px 0;font-si
 
 <section class="final"><div class="wrap"><h2>جرّب وثيقة اليوم</h2><p>حمّل النسخة المجانية، وراسلنا على واتساب عندما تريد الترخيص الكامل.</p><a class="btn" href="https://wa.me/201207236236?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%88%D8%AB%D9%8A%D9%82%D8%A9%20%D9%88%D8%B7%D9%84%D8%A8%20%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%85%D9%8A%D9%84." target="_blank" rel="noopener">راسلنا على واتساب</a></div></section>
 <footer>وثيقة | Wathiqa — استوديو العقود ثنائي اللغة</footer>
-<script src="imgs1.js"></script><script src="imgs2.js"></script><script src="imgs3.js"></script><script src="imgs4.js"></script><script>document.querySelectorAll("img[data-img]").forEach(function(e){var u=window.IMG&&window.IMG[e.getAttribute("data-img")];if(u)e.src=u})</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "80740a5455704bcea7ae703a54fff583"}'></script></body></html>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="gbox">
+<button class="gx" type="button" id="gx" aria-label="إغلاق">×</button>
+<h3 id="gt">قبل التحميل</h3>
+<p class="gs">عرّفنا بنفسك بإيجاز، ثم يبدأ التحميل مباشرة.</p>
+<form id="gf" novalidate>
+<label for="f_name">الاسم</label><input type="text" id="f_name" name="name" autocomplete="name" required>
+<label for="f_phone">رقم الجوال</label><input type="tel" id="f_phone" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" required>
+<label for="f_job">المسمى الوظيفي</label><input type="text" id="f_job" name="job" autocomplete="organization-title" required>
+<label for="f_company">الشركة أو الجهة</label><input type="text" id="f_company" name="company" autocomplete="organization">
+<label>نوع الاستخدام</label>
+<div class="opts"><label><input type="radio" name="usage" value="شخصي" checked> شخصي</label><label><input type="radio" name="usage" value="تجاري"> تجاري (شركة)</label></div>
+<div id="usersrow" style="display:none"><label for="f_users">عدد المستخدمين في الشركة</label><input type="number" id="f_users" name="users" min="1" inputmode="numeric" dir="ltr" style="text-align:right"></div>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="gerr" id="gerr">يرجى تعبئة الاسم ورقم الجوال والمسمى الوظيفي.</div>
+<button class="btn" type="submit" id="gsub">ابدأ التحميل</button>
+<p class="priv">نستخدم هذه البيانات للتواصل معك بشأن وثيقة وتحسينها فقط، ولا نشاركها مع أي جهة.</p>
+</form></div></div>
+<script src="imgs1.js"></script><script src="imgs2.js"></script><script src="imgs3.js"></script><script src="imgs4.js"></script><script>document.querySelectorAll("img[data-img]").forEach(function(e){var u=window.IMG&&window.IMG[e.getAttribute("data-img")];if(u)e.src=u})</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "80740a5455704bcea7ae703a54fff583"}'></script>
+<script>
+(function(){
+var EP="https://script.google.com/macros/s/AKfycby1irdJ3CCAYcKSBVZgxg2qPrc6NidkyVkUserAsZ9jrutuMe1KPM8mAhC-o0Ge-_Ci/exec",pending=null;
+var gate=document.getElementById("gate"),f=document.getElementById("gf");
+function go(u){window.location.href=u}
+function open_(u){pending=u;gate.classList.add("on");setTimeout(function(){document.getElementById("f_name").focus()},50)}
+function close_(){gate.classList.remove("on")}
+document.querySelectorAll('a[href*="releases/download"]').forEach(function(a){
+ a.addEventListener("click",function(e){e.preventDefault();open_(a.href)})});
+document.getElementById("gx").onclick=close_;
+gate.addEventListener("click",function(e){if(e.target===gate)close_()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close_()});
+var ur=document.getElementById("usersrow");
+f.querySelectorAll('input[name=usage]').forEach(function(r){r.onchange=function(){ur.style.display=f.usage.value==="تجاري"?"block":"none"}});
+f.addEventListener("submit",function(e){
+ e.preventDefault();
+ var v=function(n){return(f.elements[n].value||"").trim()};
+ if(!v("name")||!v("phone")||!v("job")){document.getElementById("gerr").style.display="block";return}
+ document.getElementById("gerr").style.display="none";
+ var u=pending,fired=false;
+ function fin(){if(fired)return;fired=true;close_();go(u)}
+ document.getElementById("gsub").disabled=true;
+ var b=new URLSearchParams();
+ ["name","phone","job","company","usage","website"].forEach(function(n){b.set(n,v(n))});
+ b.set("users",f.usage.value==="تجاري"?v("users"):"");
+ b.set("file",(u||"").split("/").pop());
+ setTimeout(fin,4000);
+ try{fetch(EP,{method:"POST",mode:"no-cors",keepalive:true,body:b}).then(fin,fin)}catch(x){fin()}
+});
+})();
+</script>
+</body></html>
