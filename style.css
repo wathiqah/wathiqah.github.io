@@ -165,3 +165,13 @@ footer{background:#221415;color:#B79E9B;text-align:center;padding:24px 0;font-si
 .life span{display:block;font-size:17.5px;font-weight:600;color:var(--ink);margin-top:5px;line-height:1.6}
 .life em{display:block;font-style:normal;font-size:13px;color:var(--ink2);margin-top:7px;letter-spacing:.2px}
 @media(max-width:640px){.life{padding:15px 16px;margin-top:16px}.life b{font-size:20px}.life span{font-size:15.5px}.life em{font-size:11.5px}}
+
+/* ---------- thank you (shown after the download form) ---------- */
+#thanks{padding:22px 0 0;scroll-margin-top:86px}
+#thanks[hidden]{display:none}
+.tcard{display:flex;gap:18px;align-items:flex-start;background:var(--cardhi);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;box-shadow:var(--shadow)}
+.tcard .tlogo{width:44px;height:44px;border-radius:12px;display:block;flex:0 0 auto}
+.tcard h2{font-size:23px}
+.tcard p{margin:6px 0 0;color:var(--ink2);font-size:15.5px}
+.tcard .trow{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:640px){.tcard{flex-direction:column;gap:12px}}

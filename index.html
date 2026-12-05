@@ -14,6 +14,17 @@
   <a class="btn sm" href="https://wa.me/201207236236?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%88%D8%AB%D9%8A%D9%82%D8%A9%20%D9%88%D8%B7%D9%84%D8%A8%20%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%85%D9%8A%D9%84." target="_blank" rel="noopener">اطلب ترخيصك</a>
 </div></nav>
 
+<section id="thanks" hidden><div class="wrap">
+  <div class="tcard">
+    <img class="tlogo" src="icon.png" alt="">
+    <div>
+      <h2>تم استلام بياناتك، شكرًا لك</h2>
+      <p>اضغط الزر لتحميل نسخة <b id="tplat">ويندوز</b>. إن لم يبدأ التحميل تلقائيًا، اضغط الزر مرة أخرى.</p>
+      <p class="trow"><a class="btn" id="tbtn" href="https://wathiqah-gate.pages.dev/dl?f=Wathiqah-Setup-2.0.4.exe">تحميل نسخة ويندوز</a><a class="btn ghost" href="#start">بقية الأنظمة</a></p>
+    </div>
+  </div>
+</div></section>
+
 <header class="hero" id="top"><div class="wrap">
   <div class="kicker"><img src="icon.png" alt="">إصدار مكتبي · عربي وإنجليزي · بلا إنترنت</div>
   <h1>العقد بنسختيه العربية والإنجليزية،<br>في وثيقة واحدة</h1>
@@ -128,4 +139,22 @@
 <footer><img class="wmfoot" src="wordmark-grey.png" alt="وثيقة"> | Wathiqa — استوديو العقود ثنائي اللغة</footer>
 
 
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('thanks') !== '1') return;
+  var f = q.get('f') || '';
+  if (!/^[A-Za-z0-9._-]{3,80}$/.test(f)) return;
+  var plat = /[.]exe$/.test(f) ? 'ويندوز' : /[.]AppImage$/.test(f) ? 'لينكس' : 'ماك';
+  var href = 'https://wathiqah-gate.pages.dev/dl?f=' + encodeURIComponent(f) + (q.get('t') ? '&t=' + encodeURIComponent(q.get('t')) : '');
+  document.getElementById('tplat').textContent = plat;
+  var b = document.getElementById('tbtn');
+  b.href = href;
+  b.textContent = 'تحميل نسخة ' + plat;
+  var s = document.getElementById('thanks');
+  s.hidden = false;
+  window.scrollTo(0, 0);
+})();
+</script>
 </body></html>
