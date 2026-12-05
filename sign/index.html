@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>توقيع وثيقة · وثيقة</title>
+<style>
+:root{--ink:#3D2325;--ink2:#6C5450;--muted:#9C8880;--line:#E8DFD6;--line2:#F2EBE4;--bg:#FBF7F2;--card:#fff;--brand:#A73740;--brand2:#C0454B;--soft:#F8E8E8;--ok:#2E7D57;--okbg:#E6F1EA;--warn:#A9701A;--warnbg:#FAF0DC}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;-webkit-text-size-adjust:100%}
+.wrap{max-width:920px;margin:0 auto;padding:22px 16px 60px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.brand .lg{width:38px;height:38px;border-radius:11px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.brand b{font-size:16px}
+.brand small{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+h1{font-size:19px;margin:0 0 6px;font-weight:800}
+h2{font-size:14px;margin:0 0 10px;font-weight:800;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.meta b{color:var(--ink)}
+.muted{color:var(--muted);font-size:12px}
+.btn{border:0;border-radius:11px;padding:11px 18px;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;background:var(--line2);color:var(--ink2)}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.pri:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.code{display:flex;gap:10px;align-items:center;margin:10px 0 4px}
+.code input{width:150px;text-align:center;letter-spacing:10px;font-size:22px;font-weight:800;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;color:var(--ink);background:#fff}
+.code input:focus{outline:2px solid var(--brand2);outline-offset:1px}
+.err{background:var(--soft);color:var(--brand);border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:700;margin-top:10px}
+.note{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:11px 13px;font-size:12.5px;font-weight:600}
+.okbox{background:var(--okbg);color:var(--ok);border-radius:12px;padding:11px 13px;font-size:12.5px;font-weight:700}
+#docFrame{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:320px}
+.padwrap{position:relative;border:1.5px dashed #d9c9c4;border-radius:14px;background:#fff;overflow:hidden}
+#sigPad{display:block;width:100%;height:190px;touch-action:none;cursor:crosshair}
+.padwrap .hintline{position:absolute;inset-inline:18px;bottom:52px;border-bottom:1px solid #e3d6d0;pointer-events:none}
+.padwrap .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cbb6b0;font-size:12.5px;font-weight:700;pointer-events:none}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;direction:ltr;text-align:left;color:var(--ink2);background:var(--line2)}
+.steps{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:12px;flex-wrap:wrap}
+.steps i{width:20px;height:20px;border-radius:50%;background:var(--line2);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px}
+.steps i.on{background:var(--brand);color:#fff}
+.steps i.done{background:var(--okbg);color:var(--ok)}
+@media(max-width:560px){.wrap{padding:14px 12px 44px}.code input{width:120px;font-size:19px;letter-spacing:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="lg">و</div><div><b>وثيقة</b><small>استوديو العقود ثنائي اللغة</small></div></div>
+  <div id="app"><div class="card"><div class="muted">جارٍ فتح الوثيقة…</div></div></div>
+</div>
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var app=$('#app');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]});}
+  function fmt(ts){try{return new Date(ts).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}catch(e){return ''}}
+
+  function fail(title,msg,extra){
+    app.innerHTML='<div class="card"><h1>'+esc(title)+'</h1><div class="muted" style="margin-top:6px">'+esc(msg)+'</div>'+(extra||'')+'</div>';
+  }
+
+  function b64bytes(s){
+    s=String(s).replace(/-/g,'+').replace(/_/g,'/');
+    while(s.length%4)s+='=';
+    var bin=atob(s),a=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+    return a;
+  }
+  async function readPayload(hash){
+    var m=/^(gz|raw)\.([A-Za-z0-9_\-]+)$/.exec(String(hash||'').replace(/^#/,''));
+    if(!m)throw new Error('رابط غير صالح');
+    var bytes=b64bytes(m[2]);
+    if(m[1]==='raw')return JSON.parse(new TextDecoder().decode(bytes));
+    if(typeof DecompressionStream==='undefined')throw new Error('متصفح قديم لا يدعم فك الضغط');
+    var stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return JSON.parse(await new Response(stream).text());
+  }
+
+  /* ---- contract styles used inside the sandboxed preview ---- */
+  var DOC_CSS=[
+    'html,body{margin:0;padding:0;background:#fff;color:#1b1b1b;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:12.5px;line-height:1.75}',
+    '.pg-wrap{width:100%;border-collapse:collapse}.pg-wrap>thead>tr>td,.pg-wrap>tfoot>tr>td{padding:0}',
+    'table.bi{width:100%;border-collapse:collapse;table-layout:fixed}',
+    'table.bi>tbody>tr>td{padding:5px 9px;vertical-align:top;width:50%}',
+    'table.bi>tbody>tr>td.ar{direction:rtl;text-align:right}table.bi>tbody>tr>td.en{direction:ltr;text-align:left}',
+    'table.bi>tbody>tr>td.sp{width:100%}',
+    'h1.dt{font-size:15px;text-align:center;margin:4px 0 8px}',
+    '.meta{font-size:11.5px;color:#555;margin:2px 0 6px}',
+    '.ct{font-weight:700;font-size:12px;margin:4px 0 2px}.ct .n{color:#8a2b33}',
+    '.body p{margin:0 0 5px}',
+    '.sig{margin-top:14px;break-inside:avoid}.sig table{width:100%;border-collapse:collapse}',
+    '.sig td{vertical-align:top;padding:6px 8px;width:50%;font-size:11.5px}',
+    '.sig .line{border-bottom:1px solid #444;height:42px;margin:6px 0 2px}',
+    '.sig .stamp{width:84px;height:84px;border:1.5px dashed #c9b3b5;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c9b3b5;font-size:11px;margin-top:8px}',
+    '.sig .sgimg{max-height:64px;display:block;margin:2px 0}.sig .sgnm{display:block;font-size:9.5px;color:#555}',
+    '.lh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #8a2b33;padding-bottom:6px;margin-bottom:10px}',
+    '.lh .nm{font-weight:700;font-size:13px}.lh .nm small{font-weight:400;color:#666;font-size:10.5px}.lh img{max-height:52px}',
+    '.noprint{display:none}'
+  ].join('\n');
+
+  function frameHTML(fragment){
+    return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>'+DOC_CSS+'</style></head><body>'+fragment+'</body></html>';
+  }
+
+  var P=null,CODE_OK=false,SIGNED=null;
+
+  function header(p){
+    return '<div class="card"><h1>'+esc(p.title||'وثيقة')+'</h1>'+
+      '<div class="meta">'+
+        (p.ref?'<span>المرجع: <b>'+esc(p.ref)+'</b></span>':'')+
+        (p.from?'<span>من: <b>'+esc(p.from)+'</b></span>':'')+
+        (p.to?'<span>الموقّع: <b>'+esc(p.to)+'</b></span>':'')+
+        (p.exp?'<span>صالح حتى: <b>'+fmt(p.exp)+'</b></span>':'')+
+      '</div></div>';
+  }
+
+  function steps(n){
+    var L=['رمز التحقق','مراجعة الوثيقة','التوقيع'];
+    return '<div class="steps">'+L.map(function(t,i){return '<i class="'+(i<n?'done':i===n?'on':'')+'">'+(i+1)+'</i><span'+(i===n?' style="color:var(--brand)"':'')+'>'+t+'</span>'+(i<L.length-1?'<span style="color:var(--line)">·</span>':'')}).join('')+'</div>';
+  }
+
+  function stepCode(){
+    app.innerHTML=header(P)+
+      '<div class="card">'+steps(0)+
+        '<h2>أدخل رمز التحقق</h2>'+
+        '<div class="muted">الرمز مكوّن من أربعة أرقام، ويصلك من مُرسل الوثيقة في رسالة منفصلة عن الرابط.</div>'+
+        '<div class="code"><input id="codeIn" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="••••" aria-label="رمز التحقق">'+
+        '<button class="btn pri" id="codeGo">متابعة</button></div>'+
+        '<div id="codeErr"></div>'+
+        '<div class="muted" style="margin-top:12px">لا يُرسل الرمز إلى أي خادم: التحقق يتم داخل متصفحك على الوثيقة نفسها.</div>'+
+      '</div>';
+    var inp=$('#codeIn'),go=$('#codeGo');
+    inp.addEventListener('input',function(){inp.value=inp.value.replace(/\D/g,'').slice(0,4)});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')go.click()});
+    setTimeout(function(){inp.focus()},60);
+    go.addEventListener('click',function(){
+      var v=(inp.value||'').trim();
+      if(v && v===String(P.code)){CODE_OK=true;stepSign()}
+      else{$('#codeErr').innerHTML='<div class="err">الرمز غير صحيح. تأكد منه أو اطلبه من مُرسل الوثيقة.</div>'}
+    });
+  }
+
+  function stepSign(){
+    app.innerHTML=header(P)+
+      '<div class="card">'+steps(1)+
+        '<h2>الوثيقة</h2>'+
+        '<div class="muted" style="margin-bottom:10px">اقرأ الوثيقة كاملة قبل التوقيع.</div>'+
+        '<iframe id="docFrame" sandbox="allow-same-origin" title="نص الوثيقة"></iframe>'+
+      '</div>'+
+      '<div class="card">'+steps(2)+
+        '<h2>توقيعك</h2>'+
+        '<div class="muted" style="margin-bottom:10px">ارسم توقيعك بالماوس أو بإصبعك داخل المربع.</div>'+
+        '<div class="padwrap"><div class="ph" id="padPh">ارسم التوقيع هنا</div><div class="hintline"></div><canvas id="sigPad"></canvas></div>'+
+        '<div class="row" style="margin-top:10px"><button class="btn ghost" id="padClear">مسح</button>'+
+        '<button class="btn pri" id="doSign">توقيع الوثيقة وتنزيل الملف</button></div>'+
+        '<div id="signErr"></div>'+
+        '<div class="muted" style="margin-top:10px">بالتوقيع أنت تقرّ بأنك قرأت الوثيقة ووافقت على محتواها. يُسجَّل مع التوقيع وقت التوقيع ونوع المتصفح وبصمة الوثيقة.</div>'+
+      '</div>';
+    var f=$('#docFrame');
+    f.srcdoc=frameHTML(P.pages||'');
+    f.addEventListener('load',function(){
+      try{var h=f.contentDocument.documentElement.scrollHeight;if(h>200)f.style.height=(h+24)+'px'}catch(e){}
+    });
+    var pad=makePad($('#sigPad'),$('#padPh'));
+    $('#padClear').addEventListener('click',function(){pad.clear()});
+    $('#doSign').addEventListener('click',function(){
+      var png=pad.export();
+      if(!png){$('#signErr').innerHTML='<div class="err">لم ترسم توقيعاً بعد.</div>';return}
+      var pkg={kind:'wathiqah-signed',v:1,docId:P.docId,docRef:P.ref||'',title:P.title||'',
+        signerId:P.signerId,name:P.to||'',email:P.toEmail||'',marks:P.marks||'all',
+        codeVerified:true,sig:png,fileHash:P.hash||'',ts:new Date().toISOString(),
+        device:navigator.userAgent,lang:navigator.language||''};
+      SIGNED=pkg;stepDone(pkg);
+    });
+  }
+
+  function stepDone(pkg){
+    var name='wathiqah-signed-'+(String(pkg.docRef||pkg.docId||'doc').replace(/[^\w\u0600-\u06FF\-]/g,'_'))+'.json';
+    var json=JSON.stringify(pkg);
+    app.innerHTML=header(P)+
+      '<div class="card">'+steps(3)+
+        '<div class="okbox">تم توقيع الوثيقة. نزّل الملف وأرسله إلى مُرسل الوثيقة'+(P.fromEmail?' على '+esc(P.fromEmail):'')+' ليعتمده من التطبيق.</div>'+
+        '<div class="row" style="margin-top:14px"><button class="btn pri" id="dl">تنزيل ملف التوقيع</button>'+
+        '<button class="btn ghost" id="copyJson">نسخ محتوى الملف</button></div>'+
+        '<div class="muted" style="margin-top:10px">ملف التوقيع صغير (نحو '+Math.round(json.length/1024)+' ك.ب) ولا يحتوي إلا على توقيعك وبياناته.</div>'+
+        '<details style="margin-top:14px"><summary class="muted" style="cursor:pointer">عرض محتوى الملف</summary><textarea id="jsonOut" readonly>'+esc(json)+'</textarea></details>'+
+      '</div>'+
+      '<div class="card"><h2>ما الذي سُجّل</h2><div class="meta" style="flex-direction:column;gap:4px">'+
+        '<span>الموقّع: <b>'+esc(pkg.name||'—')+'</b></span>'+
+        '<span>وقت التوقيع: <b>'+fmt(pkg.ts)+'</b></span>'+
+        '<span>بصمة الوثيقة: <b dir="ltr" style="font-family:ui-monospace,monospace;font-size:10.5px">'+esc(String(pkg.fileHash).slice(0,32))+'…</b></span>'+
+      '</div></div>';
+    $('#dl').addEventListener('click',function(){
+      var blob=new Blob([json],{type:'application/json'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
+    });
+    $('#copyJson').addEventListener('click',function(){
+      var t=$('#jsonOut');t.style.display='block';t.select();
+      try{document.execCommand('copy')}catch(e){}
+      if(navigator.clipboard)navigator.clipboard.writeText(json).catch(function(){});
+      this.textContent='تم النسخ';
+    });
+  }
+
+  function makePad(canvas,ph){
+    var ctx=canvas.getContext('2d'),drawing=false,box=null,last=null;
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    function fit(){
+      var r=canvas.getBoundingClientRect();
+      canvas.width=Math.max(1,Math.round(r.width*dpr));
+      canvas.height=Math.max(1,Math.round(r.height*dpr));
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#14243a';
+    }
+    fit();
+    function pos(e){
+      var r=canvas.getBoundingClientRect();
+      return {x:(e.clientX!=null?e.clientX:e.touches[0].clientX)-r.left,y:(e.clientY!=null?e.clientY:e.touches[0].clientY)-r.top};
+    }
+    function start(e){
+      e.preventDefault();drawing=true;last=pos(e);
+      ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(last.x+0.01,last.y+0.01);ctx.stroke();
+      track(last.x,last.y);if(ph)ph.style.display='none';
+    }
+    function move(e){
+      if(!drawing)return;e.preventDefault();
+      var p=pos(e);
+      ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();
+      last=p;track(p.x,p.y);
+    }
+    function end(){drawing=false}
+    function track(x,y){
+      if(!box)box={x0:x,y0:y,x1:x,y1:y};
+      else{box.x0=Math.min(box.x0,x);box.y0=Math.min(box.y0,y);box.x1=Math.max(box.x1,x);box.y1=Math.max(box.y1,y)}
+    }
+    canvas.addEventListener('pointerdown',start);
+    canvas.addEventListener('pointermove',move);
+    window.addEventListener('pointerup',end);
+    canvas.addEventListener('touchstart',start,{passive:false});
+    canvas.addEventListener('touchmove',move,{passive:false});
+    canvas.addEventListener('touchend',end);
+    return {
+      clear:function(){ctx.clearRect(0,0,canvas.width,canvas.height);box=null;if(ph)ph.style.display='';(function(){var r=canvas.getBoundingClientRect();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#14243a'})()},
+      export:function(){
+        if(!box||(box.x1-box.x0<3&&box.y1-box.y0<3))return null;
+        var pad2=10;
+        var x=Math.max(0,Math.floor((box.x0-pad2)*dpr)),y=Math.max(0,Math.floor((box.y0-pad2)*dpr));
+        var w=Math.min(canvas.width-x,Math.ceil((box.x1-box.x0+pad2*2)*dpr)),h=Math.min(canvas.height-y,Math.ceil((box.y1-box.y0+pad2*2)*dpr));
+        if(w<2||h<2)return null;
+        var out=document.createElement('canvas');out.width=w;out.height=h;
+        out.getContext('2d').drawImage(canvas,x,y,w,h,0,0,w,h);
+        return out.toDataURL('image/png');
+      }
+    };
+  }
+
+  (async function boot(){
+    var raw=location.hash;
+    if(!raw||raw.length<8){fail('لا توجد وثيقة في هذا الرابط','افتح الرابط الكامل الذي أرسله إليك مُرسل الوثيقة. الرابط يحمل نص العقد داخله، ولا يعمل مبتوراً.');return}
+    try{P=await readPayload(raw)}catch(e){fail('تعذّر فتح الرابط','الرابط تالف أو ناقص. اطلب من مُرسل الوثيقة رابطاً جديداً.');return}
+    if(!P||P.kind!=='wathiqah-sign'){fail('هذا ليس رابط توقيع وثيقة','الملف المفتوح لا يخص توقيع العقود.');return}
+    if(P.exp&&Date.now()>Number(P.exp)){fail('انتهت صلاحية الرابط','انتهت مدة صلاحية هذا الرابط في '+fmt(P.exp)+'. اطلب من مُرسل الوثيقة رابطاً جديداً.');return}
+    if(!P.hash){fail('رابط قديم','هذا الرابط أُنشئ بإصدار أقدم من التطبيق. اطلب رابطاً جديداً ليُسجَّل التوقيع بشكل صحيح.');return}
+    stepCode();
+  })();
+})();
+</script>
+</body>
+</html>
