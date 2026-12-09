@@ -189,7 +189,7 @@
   var links = document.querySelectorAll('a[href^="https://wathiqah-gate.pages.dev/dl?"]');
   for (var i = 0; i < links.length; i++) {
     var a = links[i], h = a.getAttribute('href');
-    if (h && h.indexOf('src=') === -1) a.setAttribute('href', h + '&src=' + encodeURIComponent(src));
+    if (h && h.indexOf('src=') === -1 && h.indexOf('t=') === -1) a.setAttribute('href', h + '&src=' + encodeURIComponent(src));
   }
 })();
 </script>
