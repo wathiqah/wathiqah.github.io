@@ -157,5 +157,41 @@
   window.scrollTo(0, 0);
 })();
 </script>
+<script>
+/* Tells the download gate where this visitor came from, so downloads can be
+   counted per source. Nothing is stored on the device and nothing is sent
+   anywhere except the gate's own link. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var brand = [
+    [/(^|\.)google\./, 'google'], [/(^|\.)bing\.com$/, 'bing'], [/(^|\.)duckduckgo\.com$/, 'duckduckgo'],
+    [/(^|\.)yahoo\./, 'yahoo'], [/(^|\.)yandex\./, 'yandex'],
+    [/(^|\.)facebook\.com$|(^|\.)fb\.me$|(^|\.)fb\.com$/, 'facebook'], [/(^|\.)instagram\.com$/, 'instagram'],
+    [/(^|\.)linkedin\.com$|^lnkd\.in$/, 'linkedin'], [/(^|\.)twitter\.com$|(^|\.)x\.com$|^t\.co$/, 'twitter'],
+    [/(^|\.)t\.me$|(^|\.)telegram\./, 'telegram'], [/(^|\.)whatsapp\.com$|^wa\.me$/, 'whatsapp'],
+    [/(^|\.)youtube\.com$|^youtu\.be$/, 'youtube'], [/(^|\.)reddit\.com$/, 'reddit'],
+    [/(^|\.)github\.com$|(^|\.)github\.io$/, 'github']
+  ];
+  function clean(v) {
+    v = String(v || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split('?')[0].replace(/:\d+$/, '').replace(/^www\./, '');
+    if (!v) return '';
+    for (var i = 0; i < brand.length; i++) if (brand[i][0].test(v)) return brand[i][1];
+    return v.replace(/[^a-z0-9._-]/g, '').slice(0, 40);
+  }
+  var src = clean(q.get('utm_source'));
+  if (!src) {
+    var r = '';
+    try { r = new URL(document.referrer).hostname; } catch (e) {}
+    r = String(r || '').toLowerCase().replace(/^www\./, '');
+    if (r && r !== location.hostname.replace(/^www\./, '')) src = clean(r);
+  }
+  if (!src) src = 'direct';
+  var links = document.querySelectorAll('a[href^="https://wathiqah-gate.pages.dev/dl?"]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i], h = a.getAttribute('href');
+    if (h && h.indexOf('src=') === -1) a.setAttribute('href', h + '&src=' + encodeURIComponent(src));
+  }
+})();
+</script>
 </body></html>
 
