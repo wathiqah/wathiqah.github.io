@@ -175,3 +175,5 @@ footer{background:#221415;color:#B79E9B;text-align:center;padding:24px 0;font-si
 .tcard p{margin:6px 0 0;color:var(--ink2);font-size:15.5px}
 .tcard .trow{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:640px){.tcard{flex-direction:column;gap:12px}}
+footer .fl1{display:block}
+footer .nw{display:block;margin-top:4px;font-family:'Lora',Georgia,'Times New Roman',serif;font-size:11px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
