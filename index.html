@@ -20,11 +20,21 @@
 <link rel="stylesheet" href="font.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "80740a5455704bcea7ae703a54fff583"}'></script>
+<style>
+  .card ul{list-style:none;padding:0;margin:12px 0 0;color:var(--ink2);font-size:14.5px}
+  .card li{padding-inline-start:20px;position:relative;margin-bottom:5px}
+  .card li:before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--ok);font-weight:700}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .shots figure{margin:0}
+  .shots figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+  @media(max-width:980px){.shots{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.shots{grid-template-columns:1fr}}
+</style>
 </head><body>
 
 <nav class="nav"><div class="wrap navin">
   <a class="brand" href="#top"><img src="icon.png" alt="وثيقة"><span><img class="bm" src="wordmark-ink.png" alt="وثيقة"><i>برنامج المستندات القانونية</i></span></a>
-  <div class="links"><a href="#what">ما هي وثيقة</a><a href="#features">المزايا</a><a href="#plans">الأسعار</a><a href="#start">كيف تبدأ</a><a href="#faq">أسئلة شائعة</a></div>
+  <div class="links"><a href="#more">المزايا</a><a href="#tools">المراجعة والتوقيع</a><a href="#who">لمن</a><a href="#plans">الأسعار</a><a href="#start">كيف تبدأ</a><a href="#faq">أسئلة شائعة</a></div>
   <a class="btn sm" href="mailto:support@wathq.app?subject=%D8%B7%D9%84%D8%A8%20%D8%B1%D8%AE%D8%B5%D8%A9%20%D9%88%D8%AB%D9%8A%D9%82%D8%A9&body=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%88%D8%AB%D9%8A%D9%82%D8%A9%20%D9%88%D8%B7%D9%84%D8%A8%20%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%85%D9%8A%D9%84." target="_blank" rel="noopener">اطلب رابط التحميل</a>
 </div></nav>
 
@@ -41,16 +51,16 @@
 
 <header class="hero" id="top"><div class="wrap">
   <div class="kicker"><img src="icon.png" alt="">إصدار مكتبي · عربي وإنجليزي · بلا إنترنت</div>
-  <h1>مستنداتك القانونية:<br>تكتبها وتديرها في مكان واحد</h1>
-  <p class="lead">وثيقة برنامج مكتبي للمحامين والمكاتب القانونية. تكتب فيه العقود وصحف الدعاوى والمذكرات والمرافعات والإنذارات والخطابات، وتختار لكل مستند لغته: عربي، أو إنجليزي، أو الاثنان معًا. تحفظ إصداراته وتتابع مواعيده، ويعمل على جهازك بلا اتصال بالإنترنت.</p>
+  <h1>اكتب المستند مرة واحدة،<br>عربيًا وإنجليزيًا جنبًا إلى جنب.</h1>
+  <p class="lead">نسخة عربية، ونسخة إنجليزية، وبنود تتكرر، ورقم يتغير في مكان ويُنسى في آخر. وثيقة برنامج على جهازك: تكتب فيه المستند مرة واحدة، وتراجعه مع غيرك برابط، ويوقّعه أطرافك إلكترونيًا، ويعمل بلا إنترنت.</p>
     <p class="lead">النسخة 3.1.1: صار اختيار لغة العقد ظاهرًا في شريط المحرر، ويصلك إشعار بما تغيّر بعد أي تحديث تلقائي. وفيها أيضًا لوحة متابعة تجمع ما يحتاج قرارك، ومحرر يكتب بالعربية أو الإنجليزية أو بالنسختين جنبًا إلى جنب، واستيراد لمستنداتك القديمة من ملفات Word.</p>
   <div class="cta"><a class="btn" href="mailto:support@wathq.app?subject=%D8%B7%D9%84%D8%A8%20%D8%B1%D8%AE%D8%B5%D8%A9%20%D9%88%D8%AB%D9%8A%D9%82%D8%A9&body=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%88%D8%AB%D9%8A%D9%82%D8%A9%20%D9%88%D8%B7%D9%84%D8%A8%20%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%85%D9%8A%D9%84." target="_blank" rel="noopener">اطلب رابط التحميل</a><a class="btn ghost" href="#start">خطوات التحميل</a></div>
-  <div class="pills"><span>عربي وإنجليزي معًا</span><span>يعمل بلا إنترنت</span><span>ترخيص يُدفع مرة واحدة</span><span>ويندوز وماك ولينكس</span></div>
+  <div class="pills"><span>عربي وإنجليزي معًا</span><span>مراجعة برابط</span><span>توقيع إلكتروني</span><span>يعمل بلا إنترنت</span></div>
   <div class="win"><div class="winbar"><span></span><span></span><span></span><i>وثيقة — محرر المستندات</i></div><img loading="lazy" src="editor.png" alt="محرر المستندات في وثيقة"></div>
 </div></header>
 
 <section id="video"><div class="wrap">
-  <div class="sechead"><h2>تعرّف على وثيقة في ثلاث دقائق</h2><p class="sub">جولة سريعة في البرنامج: تكتب المستند، وتراجع إصداراته، وتتابع مواعيده.</p></div>
+  <div class="sechead"><h2>تعرّف على وثيقة في ثلاث دقائق</h2><p class="sub">جولة سريعة: المستند وعموداه، والمراجعة برابط، والتوقيع.</p></div>
   <div style="max-width:400px;margin:26px auto 0">
     <video id="intro" controls preload="none" playsinline poster="intro-poster.jpg" width="1080" height="1920" aria-label="فيديو تعريفي بوثيقة: جولة في كتابة المستندات القانونية وإدارتها" style="width:100%;height:auto;display:block;border-radius:18px;background:#2A1414;box-shadow:0 18px 50px rgba(60,20,20,.18)">
       <source src="wathq-intro.mp4" type="video/mp4">
@@ -59,62 +69,69 @@
   </div>
 </div></section>
 
-<section id="what"><div class="wrap">
-  <div class="sechead"><h2>ما هي وثيقة؟</h2><p class="sub">برنامج مكتبي يعمل على حاسوبك، لكتابة المستندات القانونية وإدارتها. تكتب المستند مرة واحدة، وتبقى بياناتك على جهازك.</p></div>
+<section id="who"><div class="wrap">
+  <div class="sechead"><h2>لمن</h2><p class="sub">لكل من يكتب المستندات ويصيغها في عمله اليومي.</p></div>
   <div class="grid">
-    <div class="card"><div class="num">١</div><h3>قوالب جاهزة</h3><p>١١ قالبًا للعقود الشائعة، من عقود العمل واتفاقيات السرية إلى التوريد والتوزيع والمقاولة من الباطن. وما ليس له قالب، تبدأ به من صفحة بيضاء.</p></div>
-    <div class="card"><div class="num">٢</div><h3>بيانات تُدخل مرة واحدة</h3><p>تُعبّأ أسماء الأطراف والتواريخ والمبالغ مرة واحدة، فتنتشر في كل مواضعها داخل المستند.</p></div>
-    <div class="card"><div class="num">٣</div><h3>المبالغ بالحروف</h3><p>يكتب البرنامج المبلغ بالحروف بالعربية والإنجليزية، فلا تقع في خطأ بين الرقم والكتابة.</p></div>
-    <div class="card"><div class="num">٤</div><h3>بلا إنترنت</h3><p>يعمل البرنامج كله دون اتصال، ويُفعَّل الترخيص دون اتصال كذلك.</p></div>
-    <div class="card"><div class="num">٥</div><h3>إدارة بعد التوقيع</h3><p>حالة كل مستند والتزاماته ومواعيده، مع تنبيهات قبل انتهاء المواعيد.</p></div>
-    <div class="card"><div class="num">٦</div><h3>خصوصية</h3><p>المستندات محفوظة على جهازك، ويمكنك أخذ نسخة احتياطية منها متى شئت.</p></div>
+    <div class="card"><h3>المحامي</h3><p>عقود، ومذكرات، ومرافعات، وإنذارات، بلغتين في صفحة واحدة.</p></div>
+    <div class="card"><h3>المكتب الاستشاري</h3><p>مستندات العملاء، ومراجعة برابط، وتوقيع إلكتروني.</p></div>
+    <div class="card"><h3>المحاسب</h3><p>عقود الخدمة والسرية، والمبالغ بالحروف بلا خطأ.</p></div>
+    <div class="card"><h3>مدير المشتريات</h3><p>عقود التوريد والمقاولة من الباطن، ومتابعة مواعيد الالتزامات.</p></div>
+    <div class="card"><h3>مدير تطوير الأعمال</h3><p>اتفاقيات الشراكة والتوزيع، مع الإصدارات والمقارنة.</p></div>
+    <div class="card"><h3>وكل من يصوغ مستندًا فيه بنود</h3><p>تبدأ من قالب جاهز أو من صفحة بيضاء، أو تستورد مستندك من Word.</p></div>
   </div>
 </div></section>
 
-<section id="features" class="band"><div class="wrap">
-  <div class="sechead"><h2>مزايا وثيقة</h2><p class="sub">لقطات حقيقية من البرنامج. الأسماء في اللقطات بيانات تجريبية.</p></div>
+<section id="tools" class="band"><div class="wrap">
+  <div class="sechead"><h2>ثلاث ميزات</h2><p class="sub">ما يجعل المستند يخرج من البرنامج إلى الناس: مراجعة، وتوقيع، ولغة سليمة.</p></div>
+  <div class="grid">
+    <div class="card"><div class="num">١</div><h3>المراجعة برابط، بلا تطبيق عند المراجع</h3>
+      <p>تنشئ رابط مراجعة من البرنامج وتبعته بالبريد أو بأي تطبيق محادثة. يفتحه المراجع في المتصفح، بلا تنزيل وبلا نسخة من وثيقة، ويعلّق على بند أو سطر أو كلمة. تفتح التعليقات في البرنامج، وتقرر في كل تعليق: قبول، أو قبول بتعديل، أو رفض. ونسخة المستند على الخادم تُمحى عند إغلاق المراجعة أو انتهاء مدتها.</p>
+      <ul><li>لا يحتاج المراجع إلى البرنامج</li><li>تعليق على بند أو سطر أو كلمة</li><li>قرارك في كل تعليق داخل البرنامج</li></ul></div>
+    <div class="card"><div class="num">٢</div><h3>توقيع إلكتروني، وأنت ترى من وقّع</h3>
+      <p>تنشئ رابط توقيع لكل طرف، ويستلم الموقّع رمز تحقق على بريده قبل أن يوقّع. أنت مشرف على التوقيع: ترى من وقّع ومتى، وتعود النسخة الموقّعة إلى البرنامج ببصمة، أو ينزّلها الموقّع ويحتفظ بها. وكل مستند موقّع يحمل رقم شهادة مطبوعًا في هامش صفحاته، يمكن التحقق منه.</p>
+      <ul><li>رابط لكل طرف، ورمز تحقق على بريده</li><li>متابعة من وقّع ومتى</li><li>رقم شهادة يمكن التحقق منه</li></ul></div>
+    <div class="card"><div class="num">٣</div><h3>عربي سليم في عمودين</h3>
+      <p>العربية على اليمين والإنجليزية على اليسار في صفحة واحدة. تكتب بالعربية وحدها، أو بالإنجليزية وحدها، أو بالاثنين معًا، وتختار اللغة التي يُعتد بها عند الاختلاف. الحروف متصلة كما ستُطبع، والتعديل في أي موضع يُحفظ في موضعه.</p>
+      <ul><li>عمودان متجاوران في صفحة واحدة</li><li>عربي وحده، أو إنجليزي وحده، أو الاثنان</li><li>عربية متصلة الحروف كما تُطبع</li></ul></div>
+  </div>
+</div></section>
 
+<section id="beyond"><div class="wrap">
   <div class="feat">
-    <div><h3>محرر مستندات بلغتين</h3><p>اكتب وعدّل المستند وهو أمامك كما سيُطبع. تكتبه بالعربية وحدها، أو بالإنجليزية وحدها، أو بالنسختين متقابلتين، وتختار النص الذي يُعتد به عند الاختلاف.</p>
-      <ul><li>النسختان العربية والإنجليزية جنبًا إلى جنب، أو لغة واحدة</li><li>بيانات الأطراف تُملأ من لوحة جانبية</li><li>استيراد مستند Word وتحويله إلى بنود</li><li>تصدير PDF وHTML وMarkdown (HTML وMarkdown في باقتي الشركات والمكتبات)</li></ul></div>
-    <div class="frame"><img loading="lazy" src="editor-detail.png" alt="محرر المستند ولوحة بيانات الأطراف"></div>
+    <div><h3>ليست للعقود وحدها</h3>
+      <p>عقود، ومذكرات، ومرافعات، وإنذارات، وخطابات، وأي مستند فيه بنود.</p>
+      <p>تبدأ من قالب جاهز إن كان عقدًا، أو من صفحة بيضاء، أو تستورد مستندك من Word وتحوّله بنودًا. وفي كل الحالات نفس المحرر، ونفس المكتبة، ونفس الإصدارات.</p></div>
+    <div class="frame"><img loading="lazy" src="editor-detail.png" alt="محرر المستند ولوحة بيانات الأطراف في وثيقة"></div>
   </div>
+</div></section>
 
-  <div class="feat flip">
-    <div><h3>مكتبة القوالب والمجلدات</h3><p>أحد عشر قالبًا جاهزًا للعقود بنسختين عربية وإنجليزية، مرتبة في مجلدات حسب القسم، مع مكتبة بنود تضيف منها إلى أي مستند بنقرة.</p>
-      <ul><li>بحث في القوالب والبنود</li><li>مجلدات المبيعات والموارد البشرية والمشتريات</li><li>بنك البنود ومكتبة بنودي في باقتي الشركات والمكتبات</li></ul></div>
-    <div class="frame"><img loading="lazy" src="library.png" alt="مكتبة القوالب والمجلدات في وثيقة"></div>
+<section id="more" class="band2"><div class="wrap">
+  <div class="sechead"><h2>وباقي ما في البرنامج</h2><p class="sub">مزايا تعمل في كل مستند، من أول قالب إلى النسخة الاحتياطية.</p></div>
+  <div class="grid">
+    <div class="card"><h3>أحد عشر قالبًا في مجلدات</h3><p>عقود العمل والسرية والتوريد والتوزيع والمقاولة من الباطن، مرتبة في مجلدات، مع بحث يوصلك إلى أي قالب بسرعة.</p></div>
+    <div class="card"><h3>بنك البنود ومكتبتك</h3><p>تضيف بندًا جاهزًا بنقرة، وتحفظ بنودك أنت في مكتبتك وتستخدمها في أي مستند.</p></div>
+    <div class="card"><h3>المتغيرات والمبلغ بالحروف</h3><p>تكتب اسم الطرف والتاريخ والمبلغ مرة واحدة فيتوزع في كل مواضع المستند، ويكتب البرنامج المبلغ بالحروف بالعربية والإنجليزية.</p></div>
+    <div class="card"><h3>الإصدارات والمقارنة</h3><p>يحتفظ البرنامج بإصدارات المستند، وتعرض المقارنة بالألوان ما أُضيف وما حُذف.</p></div>
+    <div class="card"><h3>لوحة المتابعة</h3><p>حالة كل مستند وقيمته والالتزامات التي اقترب موعدها في مكان واحد، مع تنبيهات قبل الانتهاء.</p></div>
+    <div class="card"><h3>التصدير والملاحق</h3><p>PDF جاهز للطباعة، أو PDF مدموج بالمستند وملاحقه وخطاباته، وHTML وMarkdown في باقتي الشركات والمكتبات.</p></div>
+    <div class="card"><h3>المكتبة والنسخ الاحتياطي</h3><p>مكتبة بشجرة مجلدات وبحث، ونسخة احتياطية تستعيدها متى شئت.</p></div>
+    <div class="card"><h3>استيراد Word</h3><p>مستنداتك القديمة تُستورد، ووثيقة تحوّلها بنودًا.</p></div>
   </div>
+  <div class="shots">
+    <figure class="frame"><img loading="lazy" src="versions-list-310.png" alt="الإصدارات ومقارنة التعديلات في وثيقة"><figcaption>الإصدارات والمقارنة</figcaption></figure>
+    <figure class="frame"><img loading="lazy" src="dash-310.png" alt="لوحة المتابعة في وثيقة"><figcaption>لوحة المتابعة</figcaption></figure>
+    <figure class="frame"><img loading="lazy" src="parties.png" alt="الأطراف المحفوظة في وثيقة"><figcaption>الأطراف المحفوظة</figcaption></figure>
+  </div>
+</div></section>
 
-  <div class="feat">
-    <div><h3>الإصدارات ومقارنة التعديلات</h3><p>يحتفظ البرنامج بإصدارات المستند، وتعرض لك المقارنة ما أُضيف وما حُذف بين إصدارين.</p>
-      <ul><li>سجل بالتعديلات</li><li>مقارنة بالألوان بين الإصدارات</li><li>ملاحق وخطابات تتفرع من المستند</li></ul></div>
-    <div class="frame"><img loading="lazy" src="versions-list-310.png" alt="الإصدارات ومقارنة التعديلات في وثيقة"></div>
-  </div>
-
-  <div class="feat flip">
-    <div><h3>لوحة المتابعة والتقويم</h3><p>ترى حالة مستنداتك ومواعيد الالتزامات القادمة في مكان واحد.</p>
-      <ul><li>لوحة بحالات المستندات</li><li>تقويم بمواعيد الالتزامات</li><li>تنبيهات قبل انتهاء المواعيد</li></ul></div>
-    <div class="frame"><img loading="lazy" src="dash-310.png" alt="لوحة المتابعة والتقويم"><img loading="lazy" src="oblig-310.png" alt="الالتزامات والمواعيد"></div>
-  </div>
-
-  <div class="feat">
-    <div><h3>مكتبة منظمة وأطراف محفوظة</h3><p>تُرتَّب المستندات في مكتبة بشجرة مجلدات، وتُحفظ بيانات الأطراف لتعبئتها في أي مستند جديد.</p>
-      <ul><li>بحث وتصفية حسب الحالة</li><li>ورقة الشركة وإعداد الصفحة (في باقة الشركات)</li><li>وضع داكن ونسخ احتياطي</li></ul></div>
-    <div class="frame"><img loading="lazy" src="parties.png" alt="الأطراف المحفوظة"></div>
-  </div>
-
-  <div class="feat flip">
-    <div><h3>حسابك وبياناتك</h3><p>شاشة واحدة لبياناتك وبيانات منشأتك، تُستخدم في كل مستند جديد، وتُعدّل في أي وقت.</p>
-      <ul><li>الاسم والبريد والموبايل</li><li>السجل التجاري والبطاقة الضريبية</li><li>بيانات المنشأة تُدرج تلقائيًا في المستندات</li></ul></div>
-    <div class="frame"><img loading="lazy" src="account.png" alt="شاشة حسابك في وثيقة"></div>
-  </div>
+<section id="trust"><div class="wrap">
+  <div class="sechead"><h2>قبل أن تنزّل</h2><p class="sub">أربعة أشياء تبقى كما هي في كل الباقات.</p></div>
+  <div class="terms"><div><b>على جهازك</b>المستندات محفوظة عندك، والبرنامج يعمل بلا إنترنت، والترخيص يُفعَّل بلا إنترنت كذلك.</div><div><b>ترخيص مدى الحياة</b>دفعة واحدة، ويشمل كل تحديثات البرنامج، بلا اشتراك شهري.</div><div><b>استرداد خلال ١٤ يومًا</b>جرّب البرنامج، وإن لم يناسبك تستعيد ما دفعته.</div><div><b>ويندوز وماك ولينكس</b>ويندوز، وماك بمعالج أبل سيليكون أو إنتل، ولينكس.</div></div>
 </div></section>
 
 <section><div class="wrap">
   <div class="sechead"><h2>القوالب المتوفرة</h2><p class="sub">أحد عشر قالبًا للعقود، بنسختين عربية وإنجليزية.</p></div>
   <div class="tpls"><span>عقد عمل محدد المدة</span><span>عقد عمل غير محدد المدة</span><span>اتفاقية عدم إفصاح</span><span>إقرار استلام عهدة</span><span>عقد تقديم خدمات</span><span>اتفاقية مستوى الخدمة</span><span>عقد توريد بضائع</span><span>عقد توريد وتركيب</span><span>لائحة الجزاءات التأديبية</span><span>عقد مقاولة من الباطن</span><span>عقد توزيع</span></div>
-  <p class="note">وليس كل مستند عقدًا: المرافعات والمذكرات والإنذارات والخطابات تكتبها من صفحة بيضاء، أو تستوردها من Word، أو تحفظ صياغتك مرة واحدة كقالب تستعمله بعد ذلك.</p>
   <p class="note">القوالب نصوص استرشادية، وتحتاج إلى مراجعة محامٍ قبل استعمالها.</p>
 </div></section>
 
