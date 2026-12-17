@@ -497,7 +497,23 @@
   b.textContent = 'تحميل نسخة ' + plat;
   var s = document.getElementById('thanks');
   s.hidden = false;
-  s.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  /* The card sits at the very bottom of a long page, and the images and web
+     fonts above it are still loading, so a single scroll lands short of the
+     card. Scroll now, then again once the page has settled, and only while the
+     card is still out of view and the visitor has not scrolled by themselves. */
+  var moved = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { moved = true; }, { passive: true, once: true });
+  });
+  function reveal() {
+    if (moved) return;
+    var r = s.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) s.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  reveal();
+  window.addEventListener('load', reveal);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reveal, function () {});
+  setTimeout(reveal, 1500);
 })();
 </script>
 <script>
