@@ -459,7 +459,7 @@
       <div id="thanks" hidden>
         <div class="card">
           <h3>تم استلام بياناتك، شكرًا لك</h3>
-          <p>اضغط الزر لتحميل نسخة <span id="tplat">ويندوز</span>. إن لم يبدأ التحميل تلقائيًا، اضغط الزر مرة أخرى.</p>
+          <p>اضغط الزر أدناه لبدء تنزيل نسخة <span id="tplat">ويندوز</span>. لن يبدأ التنزيل قبل الضغط على الزر.</p>
           <p style="margin-top:16px"><a class="btn" id="tbtn" href="https://wathiqah-gate.pages.dev/dl?f=Wathiqah-Setup-4.1.0.exe">تحميل نسخة ويندوز</a></p>
         </div>
       </div>
@@ -497,7 +497,7 @@
   b.textContent = 'تحميل نسخة ' + plat;
   var s = document.getElementById('thanks');
   s.hidden = false;
-  window.scrollTo(0, 0);
+  s.scrollIntoView({ behavior: 'smooth', block: 'center' });
 })();
 </script>
 <script>
