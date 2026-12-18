@@ -237,3 +237,11 @@ footer{padding:46px 0 40px}
 @media(max-width:900px){.dlgrid{grid-template-columns:1fr 1fr}.dlh{font-size:23px}}
 @media(max-width:560px){.dlgrid{grid-template-columns:1fr}.dlcard{padding:14px}.dlh{font-size:21px}}
 #download{scroll-margin-top:96px}
+
+/* the comparison table is the one block wider than a phone: its cells cannot
+   shrink below their content, so it pushed the whole page 8px sideways. Fixed
+   layout plus a tighter cell on small screens keeps it inside the viewport. */
+@media(max-width:680px){
+  .cmp{table-layout:fixed}
+  .cmp th,.cmp td{padding:11px 9px;font-size:13.5px;overflow-wrap:anywhere}
+}
