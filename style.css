@@ -210,3 +210,30 @@ footer{padding:46px 0 40px}
 .who .item p{margin:0;font-size:14px;line-height:1.65;color:var(--muted)}
 @media(max-width:900px){.who .whoitems{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.who .whoitems{grid-template-columns:1fr}}
+
+/* ---- download section: one card per platform, the visitor's own marked ---- */
+.dlsec{margin:0 auto;max-width:1040px;text-align:center}
+.dlsec .kicker{justify-content:center}
+.dlh{font-size:26px;line-height:1.35;margin:10px 0 6px;color:var(--ink)}
+.dls{margin:0 0 24px;font-size:15px;line-height:1.7;color:var(--muted)}
+.dlgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.dlcard{position:relative;display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);
+  border-radius:14px;background:var(--paper);text-align:right;text-decoration:none;color:var(--ink);
+  transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.dlcard:hover{border-color:var(--red);box-shadow:0 10px 24px -18px rgba(59,32,35,.55);transform:translateY(-1px)}
+.dlico{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:var(--rose);color:var(--dark)}
+.dlico svg{width:20px;height:20px;display:block;fill:currentColor}
+.dlmeta{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dlmeta b{font-size:15.5px;font-weight:700;line-height:1.3}
+.dlmeta small{font-size:12.5px;color:var(--muted);line-height:1.4}
+.dlbadge{display:none;position:absolute;top:-10px;left:12px;background:var(--red);color:#fff;
+  font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;line-height:1.6}
+.dlcard.rec{border-color:var(--dark);background:var(--dark)}
+.dlcard.rec .dlmeta b{color:var(--cream)}
+.dlcard.rec .dlmeta small{color:#D9C9C5}
+.dlcard.rec .dlico{background:rgba(241,236,229,.14);color:var(--cream)}
+.dlcard.rec .dlbadge{display:inline-block}
+.dlcard.rec:hover{border-color:var(--dark);box-shadow:0 12px 26px -18px rgba(59,32,35,.8)}
+@media(max-width:900px){.dlgrid{grid-template-columns:1fr 1fr}.dlh{font-size:23px}}
+@media(max-width:560px){.dlgrid{grid-template-columns:1fr}.dlcard{padding:14px}.dlh{font-size:21px}}
+#download{scroll-margin-top:96px}
